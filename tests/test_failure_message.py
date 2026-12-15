@@ -76,6 +76,27 @@ def test_build_message_no_failures():
 :mega: Thoughts on this report? [Let Codecov know!](https://github.com/codecov/feedback/issues/304) | Powered by [Codecov](https://about.codecov.io/)"""
 
 
+def test_build_message_single_failure():
+    run = Run()
+    run.name = "test_single_failure"
+    run.failure_message = "Expected 2, got 1"
+    run.build_url = None
+
+    payload = TestRunsPayload()
+    payload.failed = 1
+    payload.passed = 2
+    payload.skipped = 1
+    payload.failures = [run]
+
+    res = build_message(payload)
+
+    assert res.startswith("### :x: 1 Test Failed:")
+    assert "| 4 | 1 | 2 | 1 |" in res
+    assert "test_single_failure" in res
+    assert "Expected 2, got 1" in res
+    assert "All tests successful" not in res
+
+
 def test_build_message():
     run1 = Run()
     run2 = Run()

@@ -1,4 +1,4 @@
-{% if num_failed > 1 %}### :x: {{ num_failed }} Tests Failed:
+{% if num_failed > 0 %}### :x: {{ num_failed }} Test{% if num_failed != 1 %}s{% endif %} Failed:
 | Tests completed | Failed | Passed | Skipped |
 |---|---|---|---|
 | {{ num_tests }} | {{ num_failed }} | {{ num_passed }} | {{ num_skipped}} |
